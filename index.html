@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="Мойка и детейлинг-студия BRONBER в Москве: BMW, MINI, Rolls-Royce, McLaren и другие премиальные автомобили.">
+<title>BRONBER — мойка и детейлинг-студия в Москве</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#111111;--card:#181818;--text:#fff;--muted:#c9c9c9;--accent:#38B2AC;--line:rgba(255,255,255,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+html:has(dialog[open]){overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+header{position:sticky;top:0;padding-top:env(safe-area-inset-top);z-index:20;background:rgba(17,17,17,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:22px;font-weight:300;letter-spacing:.34em}
+.logo .e{position:relative;display:inline-block;margin-right:.34em;letter-spacing:0}
+.logo .e::after{content:"";position:absolute;left:-.2em;right:-.2em;top:50%;height:1.5px;background:var(--accent)}
+
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border:1px solid transparent;border-radius:999px;background:#fff;color:#111;font-weight:600;text-align:center;cursor:pointer;transition:background-color .2s,transform .1s}
+.pill:hover{background:#e8e8e8}
+.pill:active{transform:scale(.98)}
+.pill.small{min-height:40px;padding:6px 20px;font-size:13px;letter-spacing:.14em}
+.pill.cyan{background:var(--accent);color:#08201f;width:100%}
+.pill.cyan:hover{background:#4fc3bd}
+.pill.call{gap:10px;font-size:17px}
+
+.hero{position:relative;overflow:hidden;min-height:calc(100vh - 64px - env(safe-area-inset-top));min-height:calc(100svh - 64px - env(safe-area-inset-top));display:flex;align-items:flex-end;isolation:isolate;background:radial-gradient(120% 80% at 75% 20%,#2b4a49 0%,#1b2526 40%,#111 100%)}
+.hero-video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(17,17,17,.35) 0%,rgba(17,17,17,.55) 45%,#111 100%)}
+.hero .wrap{padding-top:64px;padding-bottom:40px}
+h1{font-size:clamp(32px,9vw,56px);line-height:1.1;font-weight:800;letter-spacing:-.01em;margin-bottom:28px;text-wrap:balance}
+.actions{display:grid;gap:14px;max-width:420px}
+.social{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 22px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-weight:600}
+.social a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);transition:border-color .2s,background-color .2s}
+.social a:hover{border-color:var(--accent);background:rgba(56,178,172,.2)}
+
+section{scroll-margin-top:calc(72px + env(safe-area-inset-top))}
+.services{padding:56px 0 24px}
+h2{font-size:24px;line-height:1.2;letter-spacing:.06em;margin-bottom:24px}
+h2::after{content:"";display:block;width:48px;height:2px;background:var(--accent);margin-top:14px}
+.cards{display:grid;gap:16px}
+.card{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:8px;width:100%;min-height:260px;padding:24px 22px;border-radius:28px;border:1px solid rgba(255,255,255,.08);color:#fff;text-align:left;cursor:pointer;text-shadow:0 1px 8px rgba(0,0,0,.85);background:linear-gradient(to bottom,rgba(17,17,17,.92) 0%,rgba(17,17,17,.65) 45%,rgba(17,17,17,.2) 100%),var(--photo) var(--pos,center)/cover no-repeat,linear-gradient(150deg,#245553,#151b1c 60%,#111);transition:border-color .2s}
+.card:hover{border-color:var(--accent)}
+.card-title{font-size:22px;line-height:1.2;font-weight:800;text-transform:uppercase}
+.card-sub{max-width:32ch;color:#e4e4e4;font-size:15px;line-height:1.4}
+@media (min-width:600px){.cards{grid-template-columns:repeat(2,1fr)}.card:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 8px)}}
+@media (min-width:1000px){.services .wrap{max-width:1120px}.cards{grid-template-columns:repeat(3,1fr)}.card:last-child{grid-column:2;width:100%}.card{min-height:320px}}
+
+.contacts{padding:32px 0 calc(48px + env(safe-area-inset-bottom))}
+.info{border:1px solid var(--line);border-radius:28px;background:var(--card);padding:26px 22px}
+.badge{display:inline-block;padding:7px 14px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-size:13px;font-weight:600;margin-bottom:20px}
+a.badge{transition:background-color .2s,color .2s}
+a.badge:hover,a.badge:active{background:var(--accent);color:#08201f}
+.info dt{font-size:13px;color:#8d8d8d;margin-bottom:2px}
+.info dd{margin-bottom:18px;color:var(--muted);font-size:17px}
+.info dd a{display:block;width:fit-content;color:#fff;font-size:21px;font-weight:700;padding:4px 0}
+address{font-style:normal}
+
+dialog{width:100%;max-width:600px;max-height:92vh;max-height:92dvh;margin:auto auto 0;padding:0 20px calc(24px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:28px 28px 0 0;background:#181818;color:#fff;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(4px)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:1;margin:0 -20px 18px;padding:20px 20px 12px;background:#181818}
+.modal-head h2{margin:0;font-size:22px;letter-spacing:0}
+.modal-head h2::after{display:none}
+.close{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);background:none;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.lead{color:var(--muted);margin-bottom:16px}
+.price-list{list-style:none;display:grid;gap:10px;margin-bottom:18px}
+.price-list li{padding:18px;border:1px solid rgba(255,255,255,.1);border-radius:20px;background:#111}
+.price-list h3{font-size:17px;line-height:1.3;margin-bottom:6px}
+.price-list p{color:var(--muted);font-size:14px}
+.price-list strong{display:block;margin-top:10px;color:var(--accent);font-size:20px;white-space:nowrap}
+dialog.menu{width:100%;max-width:100%;height:100vh;height:100dvh;max-height:100dvh;margin:0;padding:env(safe-area-inset-top) 0 0;border:0;border-radius:0;background:#111;overscroll-behavior:contain}
+.menu[open]{display:flex;flex-direction:column}
+.menu .wrap{flex:none}
+.menu-head{display:flex;align-items:center;justify-content:space-between;height:64px}
+.menu nav{padding-top:8px}
+.menu h3{margin:22px 0 6px;color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.18em}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;border-bottom:1px solid rgba(255,255,255,.1);font-size:18px;cursor:pointer;list-style:none}
+.row::-webkit-details-marker{display:none}
+.row::after{content:"›";margin-left:auto;color:#8d8d8d;font-size:24px;line-height:1;transition:transform .2s}
+details[open] .row::after{transform:rotate(90deg)}
+.row small{padding:2px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px}
+.note{margin:10px 0;padding:16px 18px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--muted);font-size:15px}
+.menu .menu-foot{margin-top:auto;padding-top:32px;padding-bottom:calc(20px + env(safe-area-inset-bottom));text-align:center}
+.menu-foot p{margin-top:12px;color:var(--muted);font-size:14px}
+.menu-foot p+p{margin-top:2px}
+@media (min-width:600px){dialog{margin:auto;border-radius:28px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill{transition:none}}
+/* Неоновая подсветка */
+main{background:radial-gradient(circle 420px at 0% 34%,rgba(45,212,191,.17),transparent),radial-gradient(circle 440px at 100% 50%,rgba(217,70,239,.15),transparent),radial-gradient(circle 420px at 0% 70%,rgba(236,72,153,.12),transparent),radial-gradient(circle 460px at 100% 92%,rgba(45,212,191,.15),transparent)}
+.hero::after{background:radial-gradient(circle 340px at 0% 55%,rgba(45,212,191,.16),transparent),radial-gradient(circle 360px at 100% 30%,rgba(217,70,239,.17),transparent),linear-gradient(180deg,rgba(17,17,17,.35) 0%,rgba(17,17,17,.55) 45%,#111 100%)}
+.social{background:linear-gradient(120deg,rgba(76,20,110,.88),rgba(122,22,90,.85) 55%,rgba(92,18,48,.88));border-color:rgba(236,72,153,.6);box-shadow:0 0 22px rgba(217,70,239,.35),inset 0 0 18px rgba(236,72,153,.15)}
+.pill.cyan{box-shadow:0 0 22px rgba(45,212,191,.45),0 0 6px rgba(45,212,191,.35)}
+.card,.info{position:relative;box-shadow:0 0 24px rgba(45,212,191,.09),0 0 36px rgba(217,70,239,.08)}
+.card::before,.info::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(45,212,191,.85),rgba(45,212,191,.08) 40%,rgba(217,70,239,.08) 60%,rgba(236,72,153,.8));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.card:hover{box-shadow:0 0 28px rgba(45,212,191,.25),0 0 40px rgba(217,70,239,.2)}
+</style>
+</head>
+<body>
+
+<svg style="display:none"><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol></svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="BRONBER">BRONB<span class="e">E</span>R</a>
+    <button type="button" class="pill small" id="menu-open" aria-haspopup="dialog">МЕНЮ</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <video class="hero-video" src="https://cdn.jsdelivr.net/gh/arcakova/BRONBER/IMG_4860.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+    <div class="wrap">
+      <h1>Мойка и&nbsp;детейлинг-студия BRONBER</h1>
+      <div class="actions">
+        <a class="pill cyan call" href="tel:+79035942003"><svg width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a>
+        <div class="social">
+          <span>Наши соцсети</span>
+          <a href="https://www.instagram.com/bronber?avpt=MXNwOHQxMndpa28wZg==" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; flex-shrink:0;"><defs><radialGradient id="ig-grad" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig-grad)"/><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="#ffffff" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="#ffffff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="#ffffff"/></svg>Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <h2>ВСЕ УСЛУГИ BRONBER</h2>
+      <div class="cards">
+        <button type="button" class="card" data-view="wash-view" style="--photo:url('https://cdn.jsdelivr.net/gh/arcakova/BRONBER@980e8d26fd65f90848d9945abf52fa80e7005a60/9E0320B8-D61C-4657-A600-87CFCD5552ED.png');--pos:center 65%">
+          <span class="card-title">АВТОМОЙКА</span>
+          <span class="card-sub">Комплексный уход за автомобилем</span>
+        </button>
+        <button type="button" class="card" data-view="wrap-view" style="--photo:url('https://cdn.jsdelivr.net/gh/arcakova/BRONBER@980e8d26fd65f90848d9945abf52fa80e7005a60/CA044209-3167-47FE-8522-B994A6976A0E.png');--pos:40% center">
+          <span class="card-title">ОКЛЕЙКА</span>
+          <span class="card-sub">Защита кузова от царапин, сколов и других повреждений</span>
+        </button>
+        <button type="button" class="card" data-view="interior-view" style="--photo:url('https://cdn.jsdelivr.net/gh/arcakova/BRONBER@980e8d26fd65f90848d9945abf52fa80e7005a60/IMG_4894.jpeg');--pos:center">
+          <span class="card-title">ХИМЧИСТКА</span>
+          <span class="card-sub">Детальная очистка всех элементов салона</span>
+        </button>
+        <button type="button" class="card" data-view="ceramic-view" style="--photo:url('https://cdn.jsdelivr.net/gh/arcakova/BRONBER@980e8d26fd65f90848d9945abf52fa80e7005a60/9D3D0520-B068-4EED-A322-C5666349780C.png');--pos:center">
+          <span class="card-title">КЕРАМИКА</span>
+          <span class="card-sub">Защита кузова от внешних воздействий</span>
+        </button>
+        <button type="button" class="card" data-view="polish-view" style="--photo:url('https://cdn.jsdelivr.net/gh/arcakova/BRONBER@980e8d26fd65f90848d9945abf52fa80e7005a60/C0932D74-FFDE-48B0-A289-AFB1AC76108B.png');--pos:60% center">
+          <span class="card-title">ПОЛИРОВКА</span>
+          <span class="card-sub">Восстановление блеска и цвета кузова</span>
+        </button>
+        <button type="button" class="card" data-view="pdr-view" style="--photo:url('https://cdn.jsdelivr.net/gh/arcakova/BRONBER@980e8d26fd65f90848d9945abf52fa80e7005a60/5A62EC62-9538-4480-97E0-113A578110EC.png');--pos:35% center">
+          <span class="card-title">УДАЛЕНИЕ ВМЯТИН БЕЗ ПОКРАСКИ</span>
+          <span class="card-sub">Восстановление геометрии кузова с сохранением заводского ЛКП</span>
+        </button>
+        <button type="button" class="card" data-view="tint-view" style="--photo:url('https://cdn.jsdelivr.net/gh/arcakova/BRONBER@e0b5304af1057293a294b1fd6bb402e9bc8b3096/IMG_4916.jpeg');--pos:center 38%">
+          <span class="card-title">ТОНИРОВКА</span>
+          <span class="card-sub">Защита салона от солнца, перегрева и посторонних взглядов</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacts" id="contacts">
+    <div class="wrap">
+      <div class="info">
+        <a class="badge" href="https://yandex.ru/maps/org/bronber/6137478352/reviews/" target="_blank" rel="noopener">★ 5.0 на Яндекс Картах (295+ оценок) <span aria-hidden="true">↗</span></a>
+        <dl>
+          <dt>Адрес</dt>
+          <dd><address>Москва, 14-й проезд Марьиной Рощи, 1А, стр. 3</address></dd>
+          <dt>Режим работы</dt>
+          <dd>Ежедневно с 08:00 до 20:00</dd>
+          <dt>Телефоны</dt>
+          <dd>
+            <a href="tel:+79035942003">+7 (903) 594-20-03</a>
+            <a href="tel:+74954098999">+7 (495) 409-89-99</a>
+          </dd>
+        </dl>
+        <a class="pill cyan" target="_blank" rel="noopener" href="https://yandex.ru/maps/?rtext=~%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%2014-%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%B7%D0%B4%20%D0%9C%D0%B0%D1%80%D1%8C%D0%B8%D0%BD%D0%BE%D0%B9%20%D0%A0%D0%BE%D1%89%D0%B8%2C%201%D0%90%2C%20%D1%81%D1%82%D1%80.%203&rtt=auto">Построить маршрут</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="catalog" id="wash-view" aria-labelledby="wash-title">
+  <div class="modal-head">
+    <h2 id="wash-title">Автомойка</h2>
+    <button type="button" class="close" aria-label="Закрыть">×</button>
+  </div>
+  <p class="lead">Наружная мойка и уход за кузовом</p>
+  <ul class="price-list">
+    <li>
+      <h3>Стандартная внешняя мойка кузова</h3>
+      <p>Бесконтактная или ручная мойка только наружной части кузова без салона: смыв дорожной грязи, пыли и налёта + сушка.</p>
+      <strong>от&nbsp;500&nbsp;₽</strong>
+    </li>
+    <li>
+      <h3>Очистка кузова от насекомых</h3>
+      <p>Деликатное удаление следов насекомых с бампера, капота, лобового стекла и фар специальным составом без повреждения лака.</p>
+      <strong>600&nbsp;₽</strong>
+    </li>
+    <li>
+      <h3>IV-фазная детейлинг-мойка кузова</h3>
+      <p>Глубокий многоэтапный уход снаружи: бесконтактная пена, ручная мойка пористой губкой, очистка от битума и налёта, чернение шин, кварцевое гидрофобное покрытие и турбосушка.</p>
+      <strong>3&nbsp;400&nbsp;₽</strong>
+    </li>
+    <li>
+      <h3>Удаление металлических вкраплений с кузова</h3>
+      <p>Обработка кузова бескислотным составом (айрон-ремувером), растворяющим въевшуюся металлическую пыль от тормозов и реагентов.</p>
+      <strong>2&nbsp;000&nbsp;₽</strong>
+    </li>
+    <li>
+      <h3>Детейлинг-мойка радиаторов (со снятием)</h3>
+      <p>Снятие и бережная промывка радиаторов охлаждения и кондиционера от тополиного пуха, насекомых и грязи.</p>
+      <strong>13&nbsp;990&nbsp;₽</strong>
+    </li>
+    <li>
+      <h3>Детейлинг-мойка арок и подвески</h3>
+      <p>Тщательная промывка колёсных арок и элементов подвески снаружи от застарелой грязи, песка и дорожных реагентов.</p>
+      <strong>16&nbsp;990&nbsp;₽</strong>
+    </li>
+  </ul>
+  <a class="pill cyan call" href="tel:+79035942003"><svg width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a>
+</dialog>
+
+<dialog class="catalog" id="interior-view" aria-labelledby="interior-title">
+  <div class="modal-head">
+    <h2 id="interior-title">Химчистка</h2>
+    <button type="button" class="close" aria-label="Закрыть">×</button>
+  </div>
+  <p class="lead">Детальная очистка всех элементов салона</p>
+  <ul class="price-list">
+    <li>
+      <h3>Детейлинг-уборка салона</h3>
+      <p>Сухая уборка пылесосом, лёгкая химчистка обивки, очистка потолка, стоек, пластика и воздуховодов, удаление запахов и защитный состав на кожу.</p>
+      <strong>2&nbsp;800&nbsp;₽</strong>
+    </li>
+    <li>
+      <h3>Комплексная химчистка салона</h3>
+      <p>Глубокая восстановительная химчистка всего салона и багажника от сложных пятен, жира, въевшейся грязи и неприятных запахов.</p>
+      <strong>20&nbsp;000&nbsp;₽</strong>
+    </li>
+    <li>
+      <h3>Химчистка 4 колёсных дисков (без снятия)</h3>
+      <p>Глубокая внешняя и внутренняя очистка дисков на автомобиле специальными составами и кистями от нагара тормозных колодок и битума.</p>
+      <strong>2&nbsp;000&nbsp;₽</strong>
+    </li>
+    <li>
+      <h3>Уход за кожей (Koch Chemie)</h3>
+      <p>Обработка кожаных сидений и элементов салона защитным косметическим молочком для мягкости и защиты от растрескивания.</p>
+      <strong>900&nbsp;₽</strong>
+    </li>
+  </ul>
+  <a class="pill cyan call" href="tel:+79035942003"><svg width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a>
+</dialog>
+
+<dialog class="catalog" id="polish-view" aria-labelledby="polish-title">
+  <div class="modal-head">
+    <h2 id="polish-title">Полировка</h2>
+    <button type="button" class="close" aria-label="Закрыть">×</button>
+  </div>
+  <p class="lead">Восстановление блеска и цвета кузова</p>
+  <ul class="price-list">
+    <li>
+      <h3>Полировка кузова</h3>
+      <p>Восстановительная или защитная полировка лакокрасочного покрытия для удаления царапин, голограмм и возвращения глубокого блеска.</p>
+      <strong>Цена по запросу</strong>
+    </li>
+    <li>
+      <h3>Полировка лобового стекла</h3>
+      <p>Удаление затёртостей от дворников, мелких царапин и налёта для идеальной прозрачности и обзора без бликов.</p>
+      <strong>14&nbsp;000&nbsp;₽</strong>
+    </li>
+    <li>
+      <h3>Полировка фар</h3>
+      <p>Устранение помутнения, желтизны и пескоструя с оптики для восстановления яркости света.</p>
+      <strong>Цена по запросу</strong>
+    </li>
+    <li>
+      <h3>Полировка декоративных вставок салона</h3>
+      <p>Деликатная полировка глянцевых, лакированных и карбоновых элементов интерьера от мелких царапин.</p>
+      <strong>18&nbsp;000&nbsp;₽</strong>
+    </li>
+  </ul>
+  <a class="pill cyan call" href="tel:+79035942003"><svg width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a>
+</dialog>
+
+<dialog class="catalog" id="ceramic-view" aria-labelledby="ceramic-title">
+  <div class="modal-head">
+    <h2 id="ceramic-title">Керамика</h2>
+    <button type="button" class="close" aria-label="Закрыть">×</button>
+  </div>
+  <p class="lead">Защита кузова от внешних воздействий</p>
+  <ul class="price-list">
+    <li>
+      <h3>Керамическое покрытие кузова</h3>
+      <p>Нанесение защитного керамического состава в несколько слоёв для глубокого блеска, гидрофобного эффекта и защиты лака от выгорания и реагентов.</p>
+      <strong>Цена по запросу</strong>
+    </li>
+    <li>
+      <h3>Покрытие «Антидождь» на все стёкла</h3>
+      <p>Гидрофобная обработка лобового и боковых стёкол для идеального обзора и быстрого скатывания воды и грязи во время дождя.</p>
+      <strong>10&nbsp;000&nbsp;₽</strong>
+    </li>
+    <li>
+      <h3>Керамическое покрытие для мотоциклов</h3>
+      <p>Защита лакокрасочного покрытия, пластика и элементов мототехники от грязи, влаги и мелких воздействий.</p>
+      <strong>6&nbsp;990&nbsp;₽</strong>
+    </li>
+  </ul>
+  <a class="pill cyan call" href="tel:+79035942003"><svg width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a>
+</dialog>
+
+<dialog class="catalog" id="wrap-view" aria-labelledby="wrap-title">
+  <div class="modal-head">
+    <h2 id="wrap-title">Оклейка</h2>
+    <button type="button" class="close" aria-label="Закрыть">×</button>
+  </div>
+  <p class="lead">Защита кузова от царапин, сколов и других повреждений</p>
+  <ul class="price-list">
+    <li>
+      <h3>Оклейка зон риска антигравийной плёнкой</h3>
+      <p>Защита самых уязвимых элементов (бампер, капот, фары, крылья, зеркала) прочной полиуретановой бронеплёнкой от сколов и пескоструя.</p>
+      <strong>Цена по запросу</strong>
+    </li>
+    <li>
+      <h3>Полная оклейка кузова бронеплёнкой</h3>
+      <p>Максимальная защита всего лакокрасочного покрытия автомобиля прозрачной или матовой полиуретановой плёнкой с сохранением заводского вида.</p>
+      <strong>Цена по запросу</strong>
+    </li>
+    <li>
+      <h3>Оклейка мотоцикла бронеплёнкой</h3>
+      <p>Полная защита элементов кузова и обтекателей мотоцикла антигравийной плёнкой от сколов и царапин.</p>
+      <strong>80&nbsp;000&nbsp;₽</strong>
+    </li>
+  </ul>
+  <a class="pill cyan call" href="tel:+79035942003"><svg width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a>
+</dialog>
+
+<dialog class="catalog" id="pdr-view" aria-labelledby="pdr-title">
+  <div class="modal-head">
+    <h2 id="pdr-title">Удаление вмятин без покраски</h2>
+    <button type="button" class="close" aria-label="Закрыть">×</button>
+  </div>
+  <p class="lead">Восстановление геометрии кузова с сохранением заводского ЛКП</p>
+  <ul class="price-list">
+    <li>
+      <h3>Беспокрасочное удаление вмятин (PDR)</h3>
+      <p>Ювелирное выпрямление вмятин от града, парковочных ударов и неаккуратного открытия дверей специальным инструментом с полным сохранением заводской краски.</p>
+      <strong>Цена по запросу</strong>
+    </li>
+  </ul>
+  <a class="pill cyan call" href="tel:+79035942003"><svg width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a>
+</dialog>
+
+<dialog class="catalog" id="tint-view" aria-labelledby="tint-title">
+  <div class="modal-head">
+    <h2 id="tint-title">Тонировка</h2>
+    <button type="button" class="close" aria-label="Закрыть">×</button>
+  </div>
+  <p class="lead">Защита салона от солнца, перегрева и посторонних взглядов</p>
+  <ul class="price-list">
+    <li>
+      <h3>Тонировка задней полусферы</h3>
+      <p>Затемнение задних боковых и заднего стёкол качественной плёнкой для комфорта пассажиров и приватности салона.</p>
+      <strong>Цена по запросу</strong>
+    </li>
+    <li>
+      <h3>Атермальная тонировка (по ГОСТу)</h3>
+      <p>Прозрачная теплоотражающая плёнка на лобовое и передние стёкла: защищает салон от жары и ультрафиолета без снижения видимости.</p>
+      <strong>Цена по запросу</strong>
+    </li>
+    <li>
+      <h3>Полная тонировка стёкол</h3>
+      <p>Комплексная оклейка стёкол автомобиля тонирующими плёнками различной светопропускаемости.</p>
+      <strong>Цена по запросу</strong>
+    </li>
+  </ul>
+  <a class="pill cyan call" href="tel:+79035942003"><svg width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a>
+</dialog>
+
+<dialog class="menu" id="menu" aria-label="Меню">
+  <div class="wrap menu-head">
+    <span class="logo">BRONB<span class="e">E</span>R</span>
+    <button type="button" class="close" aria-label="Закрыть">✕</button>
+  </div>
+  <nav class="wrap">
+    <h3>КЛИЕНТАМ</h3>
+    <a class="row" href="https://yandex.ru/maps/org/bronber/6137478352/reviews/" target="_blank" rel="noopener">Отзывы <small>★ 5.0</small></a>
+    <details>
+      <summary class="row">Оплата и условия</summary>
+      <p class="note">Оплата: картой, наличными, по СБП (QR-код) и безналичный расчёт. Гарантия на выполненные работы, удобная парковка и предварительная запись.</p>
+    </details>
+    <h3>КОМПАНИЯ</h3>
+    <details>
+      <summary class="row">О нас</summary>
+      <p class="note">Более 12 лет опыта в уходе за автомобилями. Используем профессиональную автохимию (Koch Chemie), строго соблюдаем технологии детейлинга. Рейтинг 5.0 на Яндекс Картах (295+ оценок).</p>
+    </details>
+    <a class="row" id="menu-contacts" href="#contacts">Контакты</a>
+    <h3>СОЦСЕТИ</h3>
+    <a class="row" href="https://www.instagram.com/bronber?avpt=MXNwOHQxMndpa28wZg==" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; flex-shrink:0;"><defs><radialGradient id="ig-grad-menu" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig-grad-menu)"/><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="#ffffff" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="#ffffff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="#ffffff"/></svg>Instagram</a>
+  </nav>
+  <div class="wrap menu-foot">
+    <a class="pill cyan call" href="tel:+79035942003"><svg width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a>
+    <p>Москва, 14-й проезд Марьиной Рощи, 1А, стр. 3</p>
+    <p>Ежедневно с 08:00 до 20:00</p>
+  </div>
+</dialog>
+
+<script>
+// Видео в шапке: повторный запуск, если браузер отложил автовоспроизведение.
+const video = document.querySelector(".hero-video");
+video.muted = true;
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  video.removeAttribute("autoplay");
+  video.pause();
+} else {
+  const play = () => video.play().catch(() => {});
+  play();
+  document.addEventListener("touchstart", play, { once: true, passive: true });
+}
+
+// Карточки открывают окна с прайс-листом.
+document.querySelectorAll("[data-view]").forEach(card =>
+  card.addEventListener("click", () => {
+    const view = document.getElementById(card.dataset.view);
+    view.showModal();
+    view.scrollTop = 0;
+  }));
+
+// Закрытие окон по крестику и по нажатию на затемнённый фон.
+document.querySelectorAll("dialog").forEach(dialog => {
+  dialog.querySelector(".close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", e => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) dialog.close();
+  });
+});
+
+// Меню в шапке.
+const menu = document.getElementById("menu");
+document.getElementById("menu-open").addEventListener("click", () => {
+  menu.querySelectorAll("details").forEach(item => item.open = false);
+  menu.showModal();
+  menu.scrollTop = 0;
+});
+document.getElementById("menu-contacts").addEventListener("click", e => {
+  e.preventDefault();
+  menu.close();
+  requestAnimationFrame(() => document.getElementById("contacts").scrollIntoView());
+});
+</script>
+</body>
+</html>
