@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090e1a">
-<meta name="description" content="Мойка и детейлинг-студия BRONBER в Москве: BMW, MINI, Rolls-Royce, McLaren и другие премиальные автомобили.">
+<meta name="description" content="Мойка и детейлинг-студия BRONBER в Москве: BMW, MINI, Rolls-Royce, McLaren и другие премиальные автомобили. Пн–Сб: с 10:00 до 20:00 (Вс — выходной).">
 <title>BRONBER — мойка и детейлинг-студия в Москве</title>
 <link rel="icon" href="data:,">
 <style>
@@ -151,6 +151,10 @@ dialog.catalog::backdrop{background:radial-gradient(90% 60% at 50% 30%,rgba(var(
 @media (prefers-reduced-motion:reduce){.catalog .price-list li{transition:none;transform:none!important}}
 .catalog .pill.cyan{background:var(--t);color:#090e1a;box-shadow:0 0 22px rgba(var(--c),.5)}
 .catalog .price-list strong{white-space:normal}
+.social{flex-wrap:wrap;justify-content:center;border-radius:28px;padding:12px}
+.social span{flex-basis:100%;text-align:center}
+.social a{flex:1;justify-content:center;padding:0 12px}
+.menu .logo .e::after{display:none}
 </style>
 </head>
 <body>
@@ -174,6 +178,7 @@ dialog.catalog::backdrop{background:radial-gradient(90% 60% at 50% 30%,rgba(var(
         <div class="social">
           <span>Наши соцсети</span>
           <a href="https://www.instagram.com/bronber?avpt=MXNwOHQxMndpa28wZg==" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; flex-shrink:0;"><defs><radialGradient id="ig-grad" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig-grad)"/><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="#ffffff" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="#ffffff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="#ffffff"/></svg>Instagram</a>
+          <a href="https://t.me/archakov_006" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; flex-shrink:0;"><defs><linearGradient id="tg-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#37aee2"/><stop offset="100%" stop-color="#1e96c8"/></linearGradient></defs><circle cx="12" cy="12" r="12" fill="url(#tg-grad)"/><path d="M5.4 11.8l11.5-4.4c.5-.2 1 .1.8.9l-2 9.2c-.1.6-.5.8-1.1.5l-3.1-2.3-1.5 1.4c-.2.2-.3.3-.7.3l.2-3.1 5.7-5.1c.2-.2-.1-.3-.4-.1l-7 4.4-3-.9c-.7-.2-.7-.7.2-1z" fill="#ffffff"/></svg>Telegram</a>
         </div>
       </div>
     </div>
@@ -207,7 +212,7 @@ dialog.catalog::backdrop{background:radial-gradient(90% 60% at 50% 30%,rgba(var(
           <span class="card-title">ТОНИРОВКА</span>
           <span class="card-sub">Защита салона от солнца, перегрева и посторонних взглядов</span>
         </button>
-        <button type="button" class="card" data-view="detail-view" style="--photo:url('https://cdn.jsdelivr.net/gh/arcakova/BRONBER@980e8d26fd65f90848d9945abf52fa80e7005a60/5A62EC62-9538-4480-97E0-113A578110EC.png');--pos:35% center">
+        <button type="button" class="card" data-view="detail-view" style="--photo:url('https://raw.githubusercontent.com/arcakova/BRONBER/main/IMG_4968.jpeg');--pos:center">
           <span class="card-title">ДЕТЕЙЛИНГ И ДОП. УСЛУГИ</span>
           <span class="card-sub">Мойка двигателя, чистка радиаторов, арок, подвески, дисков и удаление сложных загрязнений</span>
         </button>
@@ -223,7 +228,7 @@ dialog.catalog::backdrop{background:radial-gradient(90% 60% at 50% 30%,rgba(var(
           <dt>Адрес</dt>
           <dd><address>Москва, 14-й проезд Марьиной Рощи, 1А, стр. 1</address></dd>
           <dt>Режим работы</dt>
-          <dd>Ежедневно с 08:00 до 20:00</dd>
+          <dd>Пн–Сб: с 10:00 до 20:00 (Вс — выходной)</dd>
           <dt>Телефон</dt>
           <dd>
             <a href="tel:+79652777737">+7 (965) 277-77-37</a>
@@ -662,16 +667,17 @@ dialog.catalog::backdrop{background:radial-gradient(90% 60% at 50% 30%,rgba(var(
     <h3>КОМПАНИЯ</h3>
     <details>
       <summary class="row">О нас</summary>
-      <p class="note">Более 12 лет опыта в уходе за автомобилями. Используем профессиональную автохимию (Koch Chemie), строго соблюдаем технологии детейлинга. Рейтинг ★ 4.9 на Яндекс Картах (175+ оценок).</p>
+      <p class="note">Более 5 лет опыта в уходе за автомобилями. Используем профессиональную автохимию (Koch Chemie, LeTech), строго соблюдаем технологии детейлинга. Рейтинг ★ 4.9 на Яндекс Картах (175+ оценок).</p>
     </details>
     <a class="row" id="menu-contacts" href="#contacts">Контакты</a>
     <h3>СОЦСЕТИ</h3>
     <a class="row" href="https://www.instagram.com/bronber?avpt=MXNwOHQxMndpa28wZg==" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; flex-shrink:0;"><defs><radialGradient id="ig-grad-menu" cx="30%" cy="107%" r="150%"><stop offset="0%" stop-color="#fdf497"/><stop offset="5%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig-grad-menu)"/><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="#ffffff" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="#ffffff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="#ffffff"/></svg>Instagram</a>
+    <a class="row" href="https://t.me/archakov_006" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" style="display:inline-block; vertical-align:middle; flex-shrink:0;"><defs><linearGradient id="tg-grad-menu" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#37aee2"/><stop offset="100%" stop-color="#1e96c8"/></linearGradient></defs><circle cx="12" cy="12" r="12" fill="url(#tg-grad-menu)"/><path d="M5.4 11.8l11.5-4.4c.5-.2 1 .1.8.9l-2 9.2c-.1.6-.5.8-1.1.5l-3.1-2.3-1.5 1.4c-.2.2-.3.3-.7.3l.2-3.1 5.7-5.1c.2-.2-.1-.3-.4-.1l-7 4.4-3-.9c-.7-.2-.7-.7.2-1z" fill="#ffffff"/></svg>Telegram</a>
   </nav>
   <div class="wrap menu-foot">
     <a class="pill cyan call" href="tel:+79652777737"><svg width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg>Позвонить</a>
     <p>Москва, 14-й проезд Марьиной Рощи, 1А, стр. 1</p>
-    <p>Ежедневно с 08:00 до 20:00</p>
+    <p>Пн–Сб: с 10:00 до 20:00 (Вс — выходной)</p>
   </div>
 </dialog>
 
